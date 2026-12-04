@@ -88,12 +88,14 @@ speglar dem.
 
 ### Fält från BFF:en och var de visas
 
-GET `/api/{handlaggningId}/komplettering` svarar med `RtfKompletteringData` (RTFKF-FR-01.6):
+Gränssnittet läser två GET-endpoints i BFF:en (RTFKF-FR-01.6). PATCH och POST `/done` svarar
+204 utan innehåll.
 
-| Fält | Visas | Komponent |
-|---|---|---|
-| `personnummer` | Förifyllt i fältet "Personnummer", tomt om värdet saknas | `FPersonnummerTextField` |
-| `avsikt` | Förifyllt i fältet "Avsikt", tomt om värdet saknas | `FTextareaField` |
+| Endpoint | Fält | Visas | Komponent |
+|---|---|---|---|
+| GET `/api/{handlaggningId}/komplettering` (`RtfKompletteringData`) | `personnummer` | Förifyllt i fältet "Personnummer", tomt om värdet saknas | `FPersonnummerTextField` |
+| GET `/api/{handlaggningId}/komplettering` (`RtfKompletteringData`) | `avsikt` | Förifyllt i fältet "Avsikt", tomt om värdet saknas | `FTextareaField` |
+| GET `/api/uppgiftsbeskrivning/{uppgiftstyp}` (`GetUtokadUppgiftsbeskrivningResponse`) | `beskrivning` | Hjälptexten i tooltipen, "Ingen beskrivning tillgänglig." om värdet saknas (se Kända begränsningar) | `FTooltip` |
 
 Regeltjänsten skickar även informationsaccess-data till BFF:en. Den används bara för
 loggning av informationsåtkomst och skickas inte vidare till gränssnittet.
