@@ -86,6 +86,18 @@ speglar dem.
 | POST | `/api/{handlaggningId}/komplettering/done` | Slutför uppgiften, avslutar OUL-uppgiften |
 | GET | `/api/uppgiftsbeskrivning/{uppgiftstyp}` | Hämta hjälptext |
 
+### Fält från BFF:en och var de visas
+
+GET `/api/{handlaggningId}/komplettering` svarar med `RtfKompletteringData` (RTFKF-FR-01.6):
+
+| Fält | Visas | Komponent |
+|---|---|---|
+| `personnummer` | Förifyllt i fältet "Personnummer", tomt om värdet saknas | `FPersonnummerTextField` |
+| `avsikt` | Förifyllt i fältet "Avsikt", tomt om värdet saknas | `FTextareaField` |
+
+Regeltjänsten skickar även informationsaccess-data till BFF:en. Den används bara för
+loggning av informationsåtkomst och skickas inte vidare till gränssnittet.
+
 ### Authorization
 
 Alla anrop går genom `bffFetch` i `src/utils/bffClient.ts`, som lägger på `Authorization`
