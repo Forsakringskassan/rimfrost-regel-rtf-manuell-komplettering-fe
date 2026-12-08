@@ -34,6 +34,8 @@ utan att lämna den.
 - **RTFKF-FR-01.4** Handläggaren ska kunna öppna en hjälptext som beskriver uppgiftstypen.
 - **RTFKF-FR-01.5** Om ingen handläggning anges ska gränssnittet visa ett felmeddelande och
   inte något formulär.
+- **RTFKF-FR-01.6** Gränssnittet ska visa alla uppgifter som BFF:en returnerar (DBG-FR-05.1,
+  FKPOC-1577). Vilket fält som visas var beskrivs i `teknisk-spec.md`.
 
 ### RTFKF-FR-02 — Registrera kompletterande uppgifter
 
