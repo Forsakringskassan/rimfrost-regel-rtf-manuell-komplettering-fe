@@ -1,7 +1,7 @@
 import { SaknarBehorighetError, getJson } from "./bffClient";
 import { SAKNAR_BEHORIGHET } from "../meddelanden";
 import { useKompletteringStore } from "../stores/KompletteringStore";
-import type { UppgiftsbeskrivningResponse } from "../types";
+import type { GetUppgiftsbeskrivningResponse } from "../types";
 
 /**
  * GET /api/uppgiftsbeskrivning/{uppgiftstyp}
@@ -16,7 +16,7 @@ export async function fetchUppgiftsbeskrivning(uppgiftstyp: string): Promise<voi
   store.descriptionError = false;
 
   try {
-    const data = await getJson<UppgiftsbeskrivningResponse>(
+    const data = await getJson<GetUppgiftsbeskrivningResponse>(
       `/api/uppgiftsbeskrivning/${uppgiftstyp}`,
     );
     if (typeof data?.beskrivning !== "string") {
