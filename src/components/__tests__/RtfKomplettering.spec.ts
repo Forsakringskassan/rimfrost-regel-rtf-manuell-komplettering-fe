@@ -8,6 +8,7 @@ import {
   montera,
   stubFetch,
   uppskjutetSvar,
+  vantaPaSubmit,
 } from "../../utils/__tests__/testHelpers";
 
 /** The id montera() defaults to; asserted against in the request paths. */
@@ -25,6 +26,7 @@ async function submitFormular(wrapper: Wrapper, settled: () => void): Promise<vo
   // Through the button, as a handläggare does: it carries its own click handler
   // for the case where FKUI swallows the submit without reporting anything.
   await knapp(wrapper, "Klarmarkera")?.trigger("click");
+  await vantaPaSubmit(wrapper);
   await vi.waitFor(async () => {
     await flushPromises();
     settled();
