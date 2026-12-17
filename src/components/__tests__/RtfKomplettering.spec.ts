@@ -321,16 +321,19 @@ describe("RtfKomplettering", () => {
     const wrapper = montera();
     await flushPromises();
 
+    // Inside the wait: our own summary is set on the click, but FKUI's error list
+    // and field messages appear only once FValidationForm has validated, which
+    // in FKUI 6.65 takes a macrotask.
     await submitFormular(wrapper, () => {
       expect(wrapper.text()).toContain("Uppgifterna är ofullständiga");
+      // The summary names the fields, and each field says what it wants.
+      expect(wrapper.text()).toContain("Gå till fältet som är markerat");
+      expect(wrapper.text()).toContain("Fyll i personnumret");
+      expect(wrapper.text()).toContain("Fyll i text");
     });
 
     // Only the initial GET: nothing was sent to the BFF.
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    // The summary names the fields, and each field says what it wants.
-    expect(wrapper.text()).toContain("Gå till fältet som är markerat");
-    expect(wrapper.text()).toContain("Fyll i personnumret");
-    expect(wrapper.text()).toContain("Fyll i text");
   });
 
   it("saves again before completing when a field changed after the last Spara", async () => {

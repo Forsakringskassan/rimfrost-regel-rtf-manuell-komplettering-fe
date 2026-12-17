@@ -1,4 +1,4 @@
-import { enableAutoUnmount } from "@vue/test-utils";
+import { enableAutoUnmount, flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, vi } from "vitest";
 import { useKompletteringStore } from "./stores/KompletteringStore";
@@ -29,3 +29,15 @@ afterEach(() => {
 // FKUI's ValidationPlugin keeps a registry outside the component, so a wrapper
 // left mounted makes the next test's form validate against stale fields.
 enableAutoUnmount(afterEach);
+
+// Registered after enableAutoUnmount so it runs before it (vitest runs afterEach
+// hooks in reverse). In FKUI 6.65 FValidationForm validates across a
+// macrotask (setTimeout 0), so a Klarmarkera clicked in one test can still be
+// validating when the wrapper unmounts — the detached form then passes and its
+// submit writes "ofullständiga" into the next test's store. Letting that
+// macrotask run first keeps each test's submit inside its own test.
+afterEach(async () => {
+  await flushPromises();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await flushPromises();
+});
