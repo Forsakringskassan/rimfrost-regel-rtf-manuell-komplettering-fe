@@ -17,7 +17,7 @@ src/
 │   └── RtfKomplettering.vue         # Formulär: personnummer och avsikt
 ├── config/env.ts                    # Bygg- och körtidskonfiguration
 ├── stores/KompletteringStore.ts     # Pinia: fel-, ladd- och sparstatus
-├── types.ts                         # Domänmodell speglad från regeltjänstens OpenAPI
+├── types.ts                         # Genererade typer från BFF:ens kontrakt med läsbara namn
 └── utils/
     ├── bffClient.ts                 # Bas-url, körtidskonfiguration, Authorization och JSON-kontrakt
     ├── slutforKomplettering.ts      # Sekvensen spara → slutför
@@ -74,10 +74,8 @@ uppgraderas samtidigt i portalen och alla remotes, aldrig i en remote för sig.
 
 ## API-specifikationer
 
-Ingen dedikerad OpenAPI-specifikation för BFF-kontraktet. BFF:ns typer kommer i sin tur från
-`rimfrost-regel-rtf-manuell-komplettering-openapi` (`RtfKompletteringData`) och
-`rimfrost-framework-regel-oul-openapi` (`GetUtokadUppgiftsbeskrivningResponse`); `types.ts`
-speglar dem.
+Kontraktet finns i `rimfrost-regel-rtf-manuell-komplettering-bff-openapi`. Typerna genereras
+från det med `npm run generate:api`.
 
 | Metod | Sökväg | Beskrivning |
 |---|---|---|
