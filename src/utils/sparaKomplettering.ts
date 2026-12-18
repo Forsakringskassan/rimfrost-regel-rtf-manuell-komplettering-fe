@@ -1,6 +1,6 @@
 import { assertOk, bffFetch, felmeddelande, kompletteringPath } from "./bffClient";
 import { useKompletteringStore } from "../stores/KompletteringStore";
-import type { RtfKompletteringData } from "../types";
+import type { PatchKompletteringRequest, RtfKompletteringData } from "../types";
 
 /**
  * PATCH /api/{handlaggningId}/komplettering
@@ -22,14 +22,16 @@ export async function sparaKomplettering(
   store.saving = true;
   store.error = null;
 
+  const body: PatchKompletteringRequest = {
+    personnummer: data.personnummer ?? "",
+    avsikt: data.avsikt ?? "",
+  };
+
   try {
     const response = await bffFetch(kompletteringPath(handlaggningId), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        personnummer: data.personnummer ?? "",
-        avsikt: data.avsikt ?? "",
-      }),
+      body: JSON.stringify(body),
     });
 
     assertOk(response);

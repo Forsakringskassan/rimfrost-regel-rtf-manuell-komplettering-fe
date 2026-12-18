@@ -1,6 +1,6 @@
 import { felmeddelande, getJson, kompletteringPath } from "./bffClient";
 import { useKompletteringStore } from "../stores/KompletteringStore";
-import type { RtfKompletteringData } from "../types";
+import type { GetKompletteringResponse, RtfKompletteringData } from "../types";
 
 /**
  * GET /api/{handlaggningId}/komplettering
@@ -21,7 +21,7 @@ export async function fetchKomplettering(
   store.loading = true;
 
   try {
-    const data = await getJson<RtfKompletteringData>(
+    const data = await getJson<GetKompletteringResponse>(
       kompletteringPath(handlaggningId),
       signal,
     );

@@ -1,20 +1,25 @@
+/*
+ * The BFF contract comes from rimfrost-regel-rtf-manuell-komplettering-bff-openapi
+ * (npm run generate:api) and is exported here with readable names. The FE's own
+ * types follow further down.
+ */
+import type { components } from "./generated/bff";
+
+type Schemas = components["schemas"];
+
+export type GetKompletteringResponse = Schemas["GetKompletteringResponse"];
+/** Body of PATCH /api/{handlaggningId}/komplettering. */
+export type PatchKompletteringRequest = Schemas["PatchKompletteringRequest"];
+export type GetUppgiftsbeskrivningResponse = Schemas["GetUppgiftsbeskrivningResponse"];
+
 /**
- * Mirrors `RtfKompletteringData` in rimfrost-regel-rtf-manuell-komplettering-openapi.
- *
- * Both fields are required in the spec but nullable: the whole point of the
- * komplettering task is that one or both are missing when it opens.
+ * The form's data. Both fields are always there and null when empty: the whole
+ * point of the komplettering task is that one or both are missing when it opens.
+ * fetchKomplettering builds it from GetKompletteringResponse.
  */
 export interface RtfKompletteringData {
   personnummer: string | null;
   avsikt: string | null;
-}
-
-/**
- * Mirrors `GetUtokadUppgiftsbeskrivningResponse` in
- * rimfrost-framework-regel-oul-openapi.
- */
-export interface UppgiftsbeskrivningResponse {
-  beskrivning?: string;
 }
 
 /** Outcome of POST /api/{handlaggningId}/komplettering/done. */
