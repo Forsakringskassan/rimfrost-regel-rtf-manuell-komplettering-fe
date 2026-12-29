@@ -90,8 +90,15 @@ function rapporteraValideringsfel(): void {
   store.error = valideraForKlarmarkering(formulardata());
 }
 
+/**
+ * Set before unmount. In FKUI 6.65 FValidationForm validates across a macrotask
+ * before it calls handleKlarmarkera, so a task swap in that gap would otherwise
+ * let this instance's submit write into the shared store the next mount uses.
+ */
+let avmonterad = false;
+
 async function handleKlarmarkera(): Promise<void> {
-  if (!handlaggningId) {
+  if (!handlaggningId || avmonterad) {
     return;
   }
   const resultat = await slutforKomplettering(handlaggningId, formulardata());
@@ -149,6 +156,7 @@ watch(
 // key, Vue sets up the new instance before it runs the old one's unmounted
 // hooks, so clearing there would wipe the token the new instance just set.
 onBeforeUnmount(() => {
+  avmonterad = true;
   store.authorization = null;
 });
 </script>

@@ -88,6 +88,15 @@ utan att lämna den.
 - **RTFKF-NFR-02.1** Gränssnittet ska byggas med FKUI:s komponenter, så att fältformat,
   felmeddelanden och hjälptexter följer Försäkringskassans gemensamma mönster.
 
+### RTFKF-NFR-03 — FKUI-version och delade beroenden
+
+- **RTFKF-NFR-03.1** Mikrofrontenden ska ange alla `@fkui/*`-paket med exakt samma version som
+  handläggarportalen (i dag `6.65.0`) och `vue` `^3.5.40`, så att det som byggs och testas här
+  är samma version som körs i portalen.
+- **RTFKF-NFR-03.2** Module federation-konfigurationen ska dela `vue`, `@fkui/vue`,
+  `@fkui/logic` och `pinia` som singleton utan `requiredVersion`. Versionen styrs av
+  package.json, så en andra kopia i konfigurationen kan inte glida isär vid uppgraderingar.
+
 ---
 
 ## API-gränssnitt (översikt)

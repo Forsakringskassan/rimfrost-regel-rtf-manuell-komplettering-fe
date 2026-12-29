@@ -94,3 +94,18 @@ export function uppskjutetSvar<T>() {
   });
   return { promise, losUt, avvisa };
 }
+
+/**
+ * Waits until FValidationForm's submit has run to the end, handler included.
+ * In FKUI 6.65 the form validates across macrotasks (setTimeout 0, twice for a
+ * valid form) and marks the submit button `button__inflight` meanwhile, so an
+ * assertion right after the click would run before the submit could act.
+ */
+export async function vantaPaSubmit(wrapper: ReturnType<typeof montera>): Promise<void> {
+  await vi.waitFor(() => {
+    const klarmarkera = knapp(wrapper, "Klarmarkera");
+    if (klarmarkera?.classes().includes("button__inflight")) {
+      throw new Error("Klarmarkera is still in flight");
+    }
+  });
+}

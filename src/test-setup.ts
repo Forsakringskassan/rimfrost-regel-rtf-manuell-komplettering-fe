@@ -1,4 +1,4 @@
-import { enableAutoUnmount } from "@vue/test-utils";
+import { enableAutoUnmount, flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, vi } from "vitest";
 import { useKompletteringStore } from "./stores/KompletteringStore";
@@ -29,3 +29,16 @@ afterEach(() => {
 // FKUI's ValidationPlugin keeps a registry outside the component, so a wrapper
 // left mounted makes the next test's form validate against stale fields.
 enableAutoUnmount(afterEach);
+
+// Safety net only: tests wait for their own submit (vantaPaSubmit). Registered
+// after enableAutoUnmount so it runs before it (vitest runs afterEach hooks in
+// reverse). In FKUI 6.65 FValidationForm validates across macrotasks, and a form
+// without ValidationPlugin has no validators and lets the submit through — left
+// running, that submit's call helpers write into the next test's pinia.
+afterEach(async () => {
+  await flushPromises();
+  for (let i = 0; i < 3; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await flushPromises();
+  }
+});
