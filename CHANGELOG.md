@@ -2,6 +2,24 @@
 
 Changelog of rimfrost-regel-rtf-manuell-komplettering-fe.
 
+## 0.1.0 (2026-12-29)
+
+### Features
+
+-  använd genererade typer från BFF:ens kontrakt i stället för handskrivna typer (FKPOC-1589) ([73840](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-fe/commit/73840d240465866) julolsso)  
+-  upgrade FKUI to 6.65.0 and vue to ^3.5.40 (FKPOC-1647) ([308c3](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-fe/commit/308c3d6568f451d) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  address review comments (FKPOC-1647) ([a27a0](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-fe/commit/a27a0280d2cfa6b) LisaWedin_Ductus)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c (#34) ([b318e](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-fe/commit/b318e62e8db1d89) renovate[bot])  
+- update dependency vue-tsc to ^3.4.1 (#33) ([53832](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-fe/commit/538323c9186399f) renovate[bot])  
+### Other changes
+
+
 ## 0.0.4 (2026-12-08)
 
 ### Bug Fixes
